@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Clinic Tokens</title>
+  <style>
+    body { font: 16px Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 14px; }
+    form { margin: 16px 0; padding: 12px; border: 1px solid #ccc; border-radius: 6px; }
+    input, button { font: inherit; padding: 8px; margin: 4px 4px 4px 0; }
+    input[type="text"] { width: 220px; }
+    #message { min-height: 24px; }
+    .error { color: #b00020; }
+    .success { color: #18723a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Clinic Tokens</h1>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <form id="booking-form">
+    <h2>Book a Token</h2>
+    <label for="patient-name">Name</label>
+    <input id="patient-name" name="name" type="text" required>
+    <label for="patient-phone">Phone</label>
+    <input id="patient-phone" name="phone" type="text" required>
+    <button type="submit">Book Token</button>
+  </form>
+
+  <form id="cancel-form">
+    <h2>Cancel a Token</h2>
+    <label for="cancel-token">Token number</label>
+    <input id="cancel-token" name="token" type="number" min="1" required>
+    <button type="submit">Cancel Token</button>
+  </form>
+
+  <button id="call-next" type="button">Call Next</button>
+
+  <h2>Tokens</h2>
+  <label for="patient-search">Search by name or phone</label>
+  <input id="patient-search" type="search" placeholder="Enter part of a name or phone number">
+  <p id="search-status" aria-live="polite"></p>
+  <p id="queue-status">No patients are waiting.</p>
+  <table>
+    <thead>
+      <tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th></tr>
+    </thead>
+    <tbody id="token-list"></tbody>
+  </table>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
